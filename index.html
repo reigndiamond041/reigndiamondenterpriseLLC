@@ -126,8 +126,7 @@
         <option value="EST-WALK-04">Walk-Through Estimator ($125 + $125 + 1-2% • 1099 B2B)</option>
         <option value="DRN-SCAN-04">FAA Part 107 Drone Pilot ($300-$700/flight • 1099 B2B)</option>
       </select>
-
-      <select id="subCert" onchange="document.getElementById('subRedir').classList.toggle('hidden',this.value!=='no')"><option value="yes">LLC + FEIN + Business Bank + COI/DWC-252 Ready</option><option value="no">Need LLC / Free EIN / $0 Business Checking / OSHA Links</option></select>
+ <select id="subCert" onchange="document.getElementById('subRedir').classList.toggle('hidden',this.value!=='no')"><option value="yes">LLC + FEIN + Business Bank + COI/DWC-252 Ready</option><option value="no">Need LLC / Free EIN / $0 Business Checking / OSHA Links</option></select>
       <div id="subRedir" class="stat hidden" style="border-color:#eab308;"><strong>Mandatory B2B Setup Links:</strong><br>• <a href="https://fl.gov" target="_blank" style="color:#eab308;">1. Register FL LLC (Sunbiz)</a> + <a href="https://irs.gov" target="_blank" style="color:#eab308;">Free IRS EIN</a><br>• <a href="https://mercury.com" target="_blank" style="color:#10b981;">2. Open $0/mo Mercury Business Checking</a> (or Bluevine / Relay — NO personal accounts)<br>• <a href="https://osha.gov" target="_blank" style="color:#38bdf8;">3. OSHA-10/30</a> | <a href="https://myfloridacfo.com" target="_blank" style="color:#38bdf8;">FL DWC-252 Exemption</a></div>
       <div class="grid-2"><input type="text" id="a1099Biz" placeholder="Registered LLC / Corp Name" /><input type="text" id="a1099Ein" placeholder="Business FEIN &amp; Bank Name" /></div>
       <div class="grid-2"><input type="text" id="a1099Phone" placeholder="Business Phone" /><input type="text" id="a1099City" placeholder="FL City &amp; License/USDOT #" /></div>
