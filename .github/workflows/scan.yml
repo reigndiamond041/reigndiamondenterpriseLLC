@@ -34,3 +34,5 @@ jobs:
                       urllib.request.urlopen(urllib.request.Request(f"{SB_URL}/rest/v1/rde_records", data=json.dumps({"record_type": "EMAIL_DRAFT_REVIEW", "title": title, "details": draft, "status": "PENDING_FINAL_EYES"}).encode(), headers=hdrs, method="POST"))
               except Exception: pass
           PY
+              ("FL_SCHOOL_BIDS", RSS + "Florida+school+district+facility+maintenance+construction+bid+RFP", "statewide FL public school facility staffing, concrete/fencing 90/10 prime & turnover cleaning"),
+              ("FL_SCHOOL_TALENT", RSS + "Florida+public+schools+job+fair+career+technical+graduates", "flexible W-2 warehouse, clerical, cleaning & event shifts for district staff & career-tech grads"),
