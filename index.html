@@ -41,6 +41,7 @@
     <button class="tab-btn" id="btnQr" onclick="sw('qr')">QR Cards</button>
     <button class="tab-btn" id="btnOwner" onclick="sw('owner')">Owner Command</button>
   </div>
+  </div>
 </header>
 <div class="container">
   <div id="clientView">
@@ -48,6 +49,7 @@
       <h2>Live Bilingual AI Receptionist (EN / ES)</h2>
       <div class="grid-2"><select id="vLang"><option value="en-US">English</option><option value="es-US">Español</option></select><button class="action btn-blue" style="margin-top:0.45rem;" onclick="voiceAI()">Tap to Speak Live</button></div>
       <div class="stat" id="vBox">Voice AI Ready — Tap above to speak...</div>
+    </div>
     </div>
     <div class="card">
       <h2>1. 6-Hour Rapid Commercial &amp; Trade Staffing</h2>
@@ -69,6 +71,7 @@
       <label style="display:block;font-size:0.76rem;margin-top:0.5rem;"><input type="checkbox" id="cMsaChk" style="width:auto;margin-right:6px;" /> I agree to RDE™ Client MSA: 4-hr min, 100% client-funded materials/permits, FL DBPR Prime execution on licensed builds &amp; $3,500 non-solicitation buyout.</label>
       <button class="action btn-gold" onclick="if(!document.getElementById('cMsaChk').checked)return alert('Check Client MSA box first.');saveRec('SIGNED_CLIENT_MSA',document.getElementById('sCli').value||'FL Client',document.getElementById('sOut').innerText)">Sign MSA &amp; Lock Deployment</button>
     </div>
+  </div>
     <div class="card">
       <h2>2. AI Photo 6-Bid Estimator (Materials + Tools + Labor)</h2>
       <div class="grid-2"><input type="text" id="eCity" placeholder="FL City (Mayo / Lake City)" /><input type="file" id="eImg" accept="image/*" /></div>
@@ -77,6 +80,7 @@
       <div class="stat" id="eOut">Upload jobsite photo or enter scope for 3 customer-spec + 3 alternative bids...</div>
     </div>
     <div class="card"><h2>3. Statewide Client Service Rates (Zero Worker Pay Exposed)</h2><div id="clientRatesBox">Loading client rates...</div></div>
+  </div>
   </div>
   <div id="w2View" class="hidden">
     <div class="card" style="border-color:rgba(16,185,129,0.45);">
@@ -113,6 +117,7 @@
       <h2>1. Live 1099 B2B Trade &amp; Carrier Loads (Accept or Pass)</h2>
       <div class="grid-2"><input type="text" id="s1099Name" placeholder="Business Legal Name" /><input type="text" id="s1099Phone" placeholder="Business Phone" /></div>
       <div id="subJobsList" style="margin-top:0.6rem;">Loading 1099 B2B dispatches...</div>
+    </div>
     </div>
     <div class="card">
       <h2>2. 1099 B2B Contractor &amp; Prime Onboarding (Business Account + COI Mandatory)</h2>
