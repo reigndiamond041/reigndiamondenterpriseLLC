@@ -3,27 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reign Diamond Enterprise LLC — Florida Operations &amp; Dispatch</title>
+  <title>Reign Diamond Enterprise LLC — Florida Operations Portal</title>
   <style>
-    :root { --bg:#050811; --panel:rgba(15,23,42,0.94); --gold:#eab308; --green:#10b981; --red:#ef4444; --blue:#3b82f6; --text:#f8fafc; --muted:#94a3b8; }
+    :root { --bg:#050811; --panel:rgba(15,23,42,0.96); --gold:#eab308; --green:#10b981; --red:#ef4444; --blue:#3b82f6; --text:#f8fafc; --muted:#94a3b8; }
     * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,sans-serif; }
     body { background:var(--bg); background-image:radial-gradient(circle at 20% 0%,rgba(234,179,8,0.14),transparent 45%),linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px); background-size:100% 100%,38px 38px,38px 38px; color:var(--text); padding-bottom:4rem; }
-    header { background:rgba(5,8,17,0.96); border-bottom:1px solid rgba(234,179,8,0.35); padding:0.9rem 1rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem; position:sticky; top:0; z-index:30; }
+    header { background:rgba(5,8,17,0.98); border-bottom:1px solid rgba(234,179,8,0.35); padding:0.95rem 1.1rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem; position:sticky; top:0; z-index:30; }
     .brand { font-weight:900; color:var(--gold); font-size:0.95rem; }
-    .brand span { display:block; font-size:0.68rem; color:var(--muted); font-weight:600; }
-    .tabs { display:flex; gap:0.35rem; flex-wrap:wrap; }
-    .tab-btn { padding:0.45rem 0.7rem; border-radius:8px; border:1px solid #334155; background:#1e293b; color:var(--text); font-weight:700; cursor:pointer; font-size:0.74rem; }
-    .tab-btn.active { background:var(--gold); color:#000; border-color:var(--gold); }
-    .container { max-width:980px; margin:0.9rem auto; padding:0 0.85rem; }
-    .card { background:var(--panel); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:1.15rem; margin-bottom:1rem; }
-    h2 { font-size:1rem; color:var(--gold); margin-bottom:0.45rem; font-weight:800; }
+    .brand span { display:block; font-size:0.7rem; color:var(--muted); font-weight:600; }
+    .tab-btn { padding:0.45rem 0.75rem; border-radius:8px; border:1px solid #334155; background:#1e293b; color:var(--text); font-weight:700; cursor:pointer; font-size:0.74rem; }
+    .container { max-width:960px; margin:1.1rem auto; padding:0 0.85rem; }
+    .card { background:var(--panel); border:1px solid rgba(234,179,8,0.22); border-radius:14px; padding:1.25rem; margin-bottom:1rem; }
+    h2 { font-size:1.02rem; color:var(--gold); margin-bottom:0.45rem; font-weight:800; }
     .sub { font-size:0.8rem; color:var(--muted); margin-bottom:0.65rem; line-height:1.45; }
-    input, select { width:100%; padding:0.68rem; background:#050811; border:1px solid #334155; border-radius:8px; color:#fff; font-size:0.88rem; margin-top:0.45rem; }
-    button.action { width:100%; padding:0.8rem; border:none; border-radius:8px; font-weight:800; font-size:0.88rem; cursor:pointer; margin-top:0.7rem; }
-    .btn-gold { background:var(--gold); color:#000; }
-    .btn-green { background:var(--green); color:#000; }
-    .btn-red { background:var(--red); color:#fff; }
-    .btn-blue { background:var(--blue); color:#fff; }
+    input, select { width:100%; padding:0.7rem; background:#050811; border:1px solid #334155; border-radius:8px; color:#fff; font-size:0.88rem; margin-top:0.45rem; }
+    button.action, a.action { display:block; width:100%; padding:0.82rem; border:none; border-radius:8px; font-weight:800; font-size:0.88rem; cursor:pointer; margin-top:0.7rem; text-align:center; text-decoration:none; }
+    .btn-gold { background:var(--gold); color:#000; } .btn-green { background:var(--green); color:#000; } .btn-red { background:var(--red); color:#fff; } .btn-blue { background:var(--blue); color:#fff; }
     .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:0.55rem; }
     .stat { background:#050811; border:1px solid #1e293b; padding:0.75rem; border-radius:10px; margin-top:0.65rem; font-size:0.82rem; line-height:1.5; white-space:pre-wrap; }
     .stat-val { font-size:1.05rem; font-weight:900; color:var(--green); }
@@ -32,25 +27,20 @@
   </style>
 </head>
 <body>
-<header>
-  <div class="brand">REIGN DIAMOND ENTERPRISE LLC<span>FL Doc #L26000622943 • Mayo, FL • All 67 FL Counties</span></div>
-  <div class="tabs" id="navTabs">
-    <button class="tab-btn active" id="btnClient" onclick="sw('client')">Client Portal</button>
-    <button class="tab-btn" id="btnW2" onclick="sw('w2')">W-2 Portal</button>
-    <button class="tab-btn" id="btnSub" onclick="sw('sub')">1099 B2B Portal</button>
-    <button class="tab-btn" id="btnQr" onclick="sw('qr')">QR Cards</button>
-    <button class="tab-btn" id="btnOwner" onclick="sw('owner')">Owner Command</button>
-  </div>
-</header>
+<header><div class="brand">REIGN DIAMOND ENTERPRISE LLC<span>FL Doc #L26000622943 • Mayo, FL • <a href="tel:3862871442" style="color:#10b981;text-decoration:none;">(386) 287-1442</a> • reigndiamondenterprise@gmail.com</span></div><button class="tab-btn" onclick="openOwnerGate()">Owner Access</button></header>
 <div class="container">
-  <div id="clientView">
-    <div class="card" style="border-color:rgba(59,130,246,0.45);">
-      <h2>Live Bilingual AI Receptionist (EN / ES)</h2>
-      <div class="grid-2"><select id="vLang"><option value="en-US">English</option><option value="es-US">Español</option></select><button class="action btn-blue" style="margin-top:0.45rem;" onclick="voiceAI()">Tap to Speak Live</button></div>
-      <div class="stat" id="vBox">Voice AI Ready — Tap above to speak...</div>
-    </div>
+  <div id="rdeDoor" class="card" style="max-width:520px;margin:1.5rem auto;border:1.5px solid #eab308;">
+    <h2>RDE™ Secure Portal Verification</h2><p class="sub">Verify your credentials to enter your authorized workspace.</p>
+    <select id="gateRole"><option value="CLIENT_ACCOUNT">Client Account</option><option value="W2_ACCOUNT">W-2 Employee</option><option value="SUB_ACCOUNT">1099 B2B Contractor</option></select>
+    <div class="grid-2"><input type="text" id="gatePhone" placeholder="Registered Phone or Email" /><input type="password" id="gatePin" placeholder="4-Digit Access PIN" /></div>
+    <button class="action btn-gold" onclick="unlockGate()">Verify &amp; Enter Portal</button>
+    <hr style="border-color:#1e293b;margin:1rem 0;" /><p class="sub">First-Time User? Request credential verification below:</p>
+    <div class="grid-2"><input type="text" id="regName" placeholder="Full Name or Business Name" /><input type="text" id="regPhone" placeholder="Mobile Phone or Email" /></div>
+    <input type="password" id="regPin" placeholder="Create Your 4-Digit PIN" /><button class="action btn-blue" onclick="requestGate()">Submit Verification Request</button>
+  </div>
+  <div id="clientView" class="hidden">
     <div class="card">
-      <h2>1. 6-Hour Rapid Commercial &amp; Trade Staffing</h2>
+      <h2>1. Rapid Workforce Deployment</h2>
       <select id="sSec" onchange="calcStaff()">
         <option value="118" data-fl="106">Master Fiber Splicer / Commercial Refrig. ($118/hr)</option>
         <option value="112" data-fl="100">Master Electrician / Plumber / HVAC ($112/hr)</option>
@@ -66,118 +56,119 @@
       <select id="sTrk" onchange="calcStaff()"><option value="1" data-h="40">40-Hr Weekly Prepaid Deposit (1.00x)</option><option value="1" data-h="16">16-Hr 2-Day Prepaid Deposit (1.00x)</option><option value="1" data-h="8">8-Hr 1-Shift Prepaid Deposit (1.00x)</option><option value="1" data-h="4">4-Hr Minimum Callout Deposit (1.00x)</option><option value="1.045" data-h="40">Net-30 / Net-60 Factored (+4.5%)</option></select>
       <input type="text" id="sCli" placeholder="Company Name • FL City • Phone" />
       <div class="stat"><div class="stat-val" id="sOut">$118.00/hr • $18,880.00</div></div>
-      <label style="display:block;font-size:0.76rem;margin-top:0.5rem;"><input type="checkbox" id="cMsaChk" style="width:auto;margin-right:6px;" /> I agree to RDE™ Client MSA: 4-hr min, 100% client-funded materials/permits, FL DBPR Prime execution on licensed builds &amp; $3,500 non-solicitation buyout.</label>
-      <button class="action btn-gold" onclick="if(!document.getElementById('cMsaChk').checked)return alert('Check Client MSA box first.');saveRec('SIGNED_CLIENT_MSA',document.getElementById('sCli').value||'FL Client',document.getElementById('sOut').innerText)">Sign MSA &amp; Lock Deployment</button>
+      <label style="display:block;font-size:0.76rem;margin-top:0.5rem;"><input type="checkbox" id="cMsaChk" style="width:auto;margin-right:6px;" /> I agree to RDE™ Client MSA: 4-hr min, client-funded materials/permits, FL DBPR Prime execution on licensed builds &amp; non-solicitation buyout equal to 1,000 billable hours at that specific worker's RDE™ hourly rate.</label>
+      <button class="action btn-gold" onclick="if(!document.getElementById('cMsaChk').checked)return alert('Check Client MSA box first.');const c=document.getElementById('sCli').value||'FL Client',q=document.getElementById('sOut').innerText;saveRec('SIGNED_CLIENT_MSA',c,q);saveRec('INSTANT_INSURANCE_BIND',c,'First Deposit Locked ('+q+') — Bind Instant $1M CGL / FL WC COI Now','PENDING_FINAL_EYES');">Sign MSA &amp; Lock Deployment</button>
     </div>
     <div class="card">
-      <h2>2. AI Photo 6-Bid Estimator (Materials + Tools + Labor)</h2>
-      <div class="grid-2"><input type="text" id="eCity" placeholder="FL City (Mayo / Lake City)" /><input type="file" id="eImg" accept="image/*" /></div>
-      <input type="text" id="eScope" placeholder="Dimensions, materials & scope (e.g., 30x40 concrete slab, 4-in)" />
-      <button class="action btn-green" onclick="runEst()">Generate AI 6-Bid Package ($250 Walk-Through Credits 100%)</button>
-      <div class="stat" id="eOut">Upload jobsite photo or enter scope for 3 customer-spec + 3 alternative bids...</div>
+      <h2>2. Book $250 On-Site Walk-Through &amp; Submit Site Photos</h2>
+      <div class="grid-2"><input type="text" id="eCity" placeholder="FL City" /><input type="file" id="eImg" accept="image/*" /></div>
+      <input type="text" id="eScope" placeholder="Site address, dimensions & project scope" />
+      <button class="action btn-green" onclick="runEst()">Book $250 Walk-Through &amp; Upload Site Photos ($250 Credits 100%)</button>
+      <div class="stat" id="eOut">Submit site photos &amp; scope to schedule your $250.00 on-site walk-through...</div>
     </div>
-    <div class="card"><h2>3. Statewide Client Service Rates (Zero Worker Pay Exposed)</h2><div id="clientRatesBox">Loading client rates...</div></div>
+    <div class="card"><h2>3. Statewide Commercial Service Schedule</h2><div id="clientRatesBox">Loading...</div></div>
   </div>
   <div id="w2View" class="hidden">
     <div class="card" style="border-color:rgba(16,185,129,0.45);">
-      <h2>1. Live W-2 Open Shifts (Accept or Pass)</h2>
-      <div class="grid-2"><input type="text" id="w2Name" placeholder="Your Full Legal Name" /><input type="text" id="w2Phone" placeholder="Mobile Phone" /></div>
-      <div id="w2JobsList" style="margin-top:0.6rem;">Loading W-2 shifts...</div>
+      <h2>1. Active W-2 Shifts &amp; GPS Timeclock</h2>
+      <div class="grid-2"><input type="text" id="w2Name" placeholder="Full Legal Name" /><input type="text" id="w2Phone" placeholder="Mobile Phone" /></div>
+      <div class="grid-2"><button class="action btn-gold" onclick="gpsPunch('W2_GPS_IN','w2Name')">GPS Clock-In</button><button class="action btn-red" onclick="gpsPunch('W2_GPS_OUT','w2Name')">GPS Clock-Out</button></div>
+      <div id="w2JobsList" style="margin-top:0.6rem;">Loading shifts...</div>
     </div>
     <div class="card">
-      <h2>2. W-2 Employee Onboarding &amp; Agreement (Uniforms &amp; FL WC Included)</h2>
-      <select id="w2Pos">
-        <option value="WH-LOG-01">Warehouse, Logistics &amp; Forklift ($20 / $26 / $28 hr • W-2)</option>
-        <option value="CLN-RES-15">Turnover &amp; Post-Build Cleaning ($20 / $24 / $26 hr • W-2)</option>
-        <option value="CLN-COM-15">Commercial &amp; Post-Construction Cleaning ($20 / $24 / $26 hr • W-2)</option>
-        <option value="ADM-CLK-09">Clerical, Admin &amp; Dispatch Support ($20 / $24 / $26 hr • W-2)</option>
-        <option value="HSP-GEN-12">General Commercial, Event &amp; Hospitality ($18 / $22 / $24 hr • W-2)</option>
-      </select>
+      <h2>2. W-2 Onboarding, Direct Deposit &amp; Master Agreement</h2>
+      <select id="w2Pos"><option value="WH-LOG-01">Warehouse &amp; Forklift ($20/$26/$28 hr)</option><option value="CLN-RES-15">Turnover Cleaning ($20/$24/$26 hr)</option><option value="CLN-COM-15">Commercial Cleaning ($20/$24/$26 hr)</option><option value="ADM-CLK-09">Clerical &amp; Dispatch ($20/$24/$26 hr)</option><option value="HSP-GEN-12">General Commercial &amp; Event ($18/$22/$24 hr)</option></select>
       <select id="w2Cert" onchange="document.getElementById('w2Redir').classList.toggle('hidden',this.value!=='no')"><option value="yes">OSHA-10 / Forklift Ready</option><option value="no">Need OSHA-10 or $0 North FL Training Grant</option></select>
-      <div id="w2Redir" class="stat hidden" style="border-color:#eab308;">• <a href="https://osha.gov" target="_blank" style="color:#38bdf8;">Get OSHA-10 Online ($25–$59)</a><br>• <a href="https://careersourcenorthflorida.com" target="_blank" style="color:#10b981;">Apply for $0 North FL WIOA Grant</a></div>
+      <div id="w2Redir" class="stat hidden" style="border-color:#eab308;">• <a href="https://osha.gov" target="_blank" style="color:#38bdf8;">Enroll in Authorized OSHA-10 / OSHA-30 Online</a><br>• <a href="https://careersourcenorthflorida.com" target="_blank" style="color:#10b981;">Apply for $0 North FL WIOA Training Grant</a></div>
       <div class="grid-2"><input type="text" id="a2Name" placeholder="Full Legal Name" /><input type="text" id="a2Phone" placeholder="Mobile Phone" /></div>
-      <div class="grid-2"><input type="text" id="a2City" placeholder="FL City" /><select id="a2Shirt"><option value="L">Shirt Size: L</option><option value="S">S</option><option value="M">M</option><option value="XL">XL</option><option value="2XL">2XL</option><option value="3XL">3XL</option><option value="4XL">4XL</option></select></div>
-      <label style="display:block;font-size:0.76rem;margin-top:0.5rem;"><input type="checkbox" id="w2AgrChk" style="width:auto;margin-right:6px;" /> I agree to RDE™ W-2 Agreement: at-will shifts, 7.65% FICA + W-4 withholding, FL Workers' Comp coverage, Friday ACH ($0) or optional Same-Day Pay ($4/$6 fee, $15/hr min floor) &amp; uniform return.</label>
-      <button class="action btn-green" onclick="if(!document.getElementById('w2AgrChk').checked)return alert('Check W-2 Agreement box first.');saveRec('SIGNED_W2_APP',document.getElementById('a2Name').value||'W2 Applicant',document.getElementById('a2Phone').value+' | '+document.getElementById('a2City').value+' | '+document.getElementById('w2Pos').value+' | Shirt:'+document.getElementById('a2Shirt').value)">Sign W-2 Agreement &amp; Apply</button>
+      <div class="grid-2"><input type="text" id="a2City" placeholder="FL City" /><select id="a2Shirt"><option value="L">Shirt: L</option><option value="S">S</option><option value="M">M</option><option value="XL">XL</option><option value="2XL">2XL</option><option value="3XL">3XL</option><option value="4XL">4XL</option></select></div>
+      <div class="grid-2"><input type="text" id="a2Bank" placeholder="Bank Name (Direct Deposit)" /><input type="text" id="a2Acct" placeholder="Last 4 Digits of Acct (Full ACH via Mercury Invite)" /></div>
+      <label style="display:block;font-size:0.76rem;margin-top:0.5rem;"><input type="checkbox" id="w2AgrChk" style="width:auto;margin-right:6px;" /> I agree to RDE™ W-2 Master Agreement: at-will shifts, 7.65% FICA + W-4 withholding, FL Workers' Comp coverage, Friday ACH ($0) or Same-Day Pay ($4/$6 fee, $15/hr min floor) &amp; uniform return.</label>
+      <button class="action btn-green" onclick="submitW2Agr()">Sign W-2 Agreement &amp; Save Banking</button>
+      <a id="w2MailBtn" class="action btn-blue hidden" href="#">Email Full Copy of Signed W-2 Agreement</a>
     </div>
-    <div class="card" style="border-color:rgba(59,130,246,0.45);">
-      <h2>3. Free AI Expense &amp; Boot/Gear Receipt Logger ($0.00 Opt-In)</h2>
-      <div class="grid-2"><input type="text" id="r2Who" placeholder="Your Full Name" /><input type="file" id="r2Img" accept="image/*" /></div>
-      <input type="text" id="r2Note" placeholder="Item (work boots, PPE, OSHA-10)" />
-      <button class="action btn-blue" onclick="runRec('r2Who','r2Img','r2Note','r2Out','W2_OPT_IN')">Log &amp; Audit Receipt</button>
-      <div class="stat" id="r2Out">Free expense organizer ready (review deductions with your CPA).</div>
-    </div>
-     </div>
+    <div class="card"><h2>3. Free Cloud Photo Receipt Logger ($0.00)</h2><div class="grid-2"><input type="text" id="r2Who" placeholder="Full Name" /><input type="file" id="r2Img" accept="image/*" /></div><input type="text" id="r2Note" placeholder="Item (boots, PPE, OSHA-10)" /><button class="action btn-blue" onclick="runRec('r2Who','r2Img','r2Note','r2Out','W2_OPT_IN')">Upload Photo &amp; Audit Receipt</button><div class="stat" id="r2Out">Ready...</div></div>
+  </div>
   <div id="subView" class="hidden">
     <div class="card" style="border-color:rgba(16,185,129,0.45);">
-      <h2>1. Live 1099 B2B Trade &amp; Carrier Loads (Accept or Pass)</h2>
+      <h2>1. Active 1099 B2B Dispatches &amp; GPS Verification</h2>
       <div class="grid-2"><input type="text" id="s1099Name" placeholder="Business Legal Name" /><input type="text" id="s1099Phone" placeholder="Business Phone" /></div>
-      <div id="subJobsList" style="margin-top:0.6rem;">Loading 1099 B2B dispatches...</div>
+      <div class="grid-2"><button class="action btn-gold" onclick="gpsPunch('1099_GPS_IN','s1099Name')">GPS Site / Load Check-In</button><button class="action btn-red" onclick="gpsPunch('1099_GPS_OUT','s1099Name')">GPS Site / Drop Check-Out</button></div>
+      <div id="subJobsList" style="margin-top:0.6rem;">Loading dispatches...</div>
     </div>
     <div class="card">
-      <h2>2. 1099 B2B Contractor &amp; Prime Onboarding (Business Account + COI Mandatory)</h2>
-      <select id="subPos">
-        <option value="FIB-SPL-08">Master Fiber Splicer / Refrig. ($48 / $56 / $60 hr • 1099 B2B)</option>
-        <option value="TRD-MST-07">Master Electrician / Plumber / HVAC ($44 / $52 / $56 hr • 1099 B2B)</option>
-        <option value="EQP-HVY-04">Heavy Equipment Operator ($36 / $44 / $48 hr • 1099 B2B)</option>
-        <option value="FIB-TEC-08">Fiber Optic Tech &amp; Aerial Lineman ($36 / $42 / $46 hr • 1099 B2B)</option>
-        <option value="CON-FIN-04">Concrete Finisher / Skid Steer ($34 / $40 / $44 hr • 1099 B2B)</option>
-        <option value="CDL-DRV-04">CDL / Hotshot / Auto Wedge Carrier (90% Split • 1099 B2B)</option>
-        <option value="EST-WALK-04">Walk-Through Estimator ($125 + $125 + 1-2% • 1099 B2B)</option>
-        <option value="DRN-SCAN-04">FAA Part 107 Drone Pilot ($300-$700/flight • 1099 B2B)</option>
-      </select>
- <select id="subCert" onchange="document.getElementById('subRedir').classList.toggle('hidden',this.value!=='no')"><option value="yes">LLC + FEIN + Business Bank + COI/DWC-252 Ready</option><option value="no">Need LLC / Free EIN / $0 Business Checking / OSHA Links</option></select>
-      <div id="subRedir" class="stat hidden" style="border-color:#eab308;"><strong>Mandatory B2B Setup Links:</strong><br>• <a href="https://fl.gov" target="_blank" style="color:#eab308;">1. Register FL LLC (Sunbiz)</a> + <a href="https://irs.gov" target="_blank" style="color:#eab308;">Free IRS EIN</a><br>• <a href="https://mercury.com" target="_blank" style="color:#10b981;">2. Open $0/mo Mercury Business Checking</a> (or Bluevine / Relay — NO personal accounts)<br>• <a href="https://osha.gov" target="_blank" style="color:#38bdf8;">3. OSHA-10/30</a> | <a href="https://myfloridacfo.com" target="_blank" style="color:#38bdf8;">FL DWC-252 Exemption</a></div>
-      <div class="grid-2"><input type="text" id="a1099Biz" placeholder="Registered LLC / Corp Name" /><input type="text" id="a1099Ein" placeholder="Business FEIN &amp; Bank Name" /></div>
-      <div class="grid-2"><input type="text" id="a1099Phone" placeholder="Business Phone" /><input type="text" id="a1099City" placeholder="FL City &amp; License/USDOT #" /></div>
-      <label style="display:block;font-size:0.76rem;margin-top:0.5rem;"><input type="checkbox" id="subAgrChk" style="width:auto;margin-right:6px;" /> I agree to RDE™ 1099 B2B Agreement: active LLC/FEIN, payouts strictly to dedicated business checking account, self-carried $1M CGL, Auto/Cargo COI &amp; FL Workers' Comp or DWC-252 Exemption on every shift before &amp; after payout, 90/10 split &amp; $5,000 non-circumvention.</label>
-      <button class="action btn-green" onclick="if(!document.getElementById('subAgrChk').checked)return alert('Check 1099 B2B Agreement box first.');saveRec('SIGNED_1099_B2B',document.getElementById('a1099Biz').value||'1099 Business',document.getElementById('a1099Ein').value+' | '+document.getElementById('a1099Phone').value+' | '+document.getElementById('a1099City').value+' | '+document.getElementById('subPos').value)">Sign 1099 B2B Agreement &amp; Unlock Tax Vault</button>
+      <h2>2. 1099 B2B Onboarding, Business Banking &amp; Master Agreement</h2>
+      <select id="subPos"><option value="FIB-SPL-08">Master Fiber / Refrig. ($48/$56/$60 hr)</option><option value="TRD-MST-07">Master Elec / Plumb / HVAC ($44/$52/$56 hr)</option><option value="EQP-HVY-04">Heavy Equipment Operator ($36/$44/$48 hr)</option><option value="CON-FIN-04">Concrete Finisher / Skid Steer ($34/$40/$44 hr)</option><option value="CDL-DRV-04">CDL / Hotshot / Auto Wedge (90% Split)</option><option value="EST-WALK-04">Walk-Through Estimator ($125+$125+1-2%)</option><option value="DRN-SCAN-04">FAA Part 107 Drone Pilot ($300-$700/flight)</option></select>
+      <select id="subCert" onchange="document.getElementById('subRedir').classList.toggle('hidden',this.value!=='no')"><option value="yes">LLC + FEIN + Business Bank + COI/DWC-252 Ready</option><option value="no">Need LLC / Free EIN / $0 Business Checking / OSHA / USDOT Links</option></select>
+      <div id="subRedir" class="stat hidden" style="border-color:#eab308;"><strong>Direct Credential &amp; B2B Setup Portals:</strong><br>• <a href="https://sunbiz.org" target="_blank" style="color:#eab308;">1. File FL LLC (Sunbiz)</a> → <a href="https://irs.gov" target="_blank" style="color:#eab308;">2. Free IRS EIN Application</a><br>• <a href="https://mercury.com" target="_blank" style="color:#10b981;">3. Open $0/mo Mercury Business Checking</a> (No personal accounts)<br>• <a href="https://osha.gov" target="_blank" style="color:#38bdf8;">4. OSHA-10/30 Providers</a> | <a href="https://fldfs.com" target="_blank" style="color:#38bdf8;">5. FL DWC-252 Exemption Portal</a><br>• <a href="https://myfloridalicense.com" target="_blank" style="color:#38bdf8;">6. FL DBPR Trade License</a> | <a href="https://dot.gov" target="_blank" style="color:#38bdf8;">7. USDOT / FMCSA Carrier Registration</a></div>
+      <div class="grid-2"><input type="text" id="a1099Biz" placeholder="Registered LLC / Corp Name" /><input type="text" id="a1099Ein" placeholder="Business FEIN &amp; License/USDOT #" /></div>
+      <div class="grid-2"><input type="text" id="a1099Phone" placeholder="Business Phone" /><input type="text" id="a1099City" placeholder="FL City" /></div>
+      <div class="grid-2"><input type="text" id="a1099Bank" placeholder="Business Bank Name (LLC Match)" /><input type="text" id="a1099Acct" placeholder="Last 4 Digits of Business Acct (Full ACH via Mercury)" /></div>
+      <label style="display:block;font-size:0.76rem;margin-top:0.5rem;"><input type="checkbox" id="subAgrChk" style="width:auto;margin-right:6px;" /> I agree to RDE™ 1099 B2B Master Agreement: active LLC/FEIN, payouts strictly to dedicated business checking account, self-carried $1M CGL, Auto/Cargo COI &amp; FL Workers' Comp or DWC-252 Exemption on every shift before &amp; after payout, 90/10 split &amp; $5,000 non-circumvention.</label>
+      <button class="action btn-green" onclick="submitSubAgr()">Sign 1099 B2B Agreement &amp; Save Business Banking</button>
+      <a id="subMailBtn" class="action btn-blue hidden" href="#">Email Full Copy of Signed 1099 B2B Agreement</a>
     </div>
-    <div class="card" style="border-color:rgba(59,130,246,0.45);">
-      <h2>3. Free AI Schedule C Tax Write-Off Auditor ($0.00 Opt-In)</h2>
-      <div class="grid-2"><input type="text" id="r1099Who" placeholder="Business Name" /><input type="file" id="r1099Img" accept="image/*" /></div>
-      <input type="text" id="r1099Note" placeholder="Expense (tools, PPE, COI, fuel, OSHA, LLC fee)" />
-      <button class="action btn-blue" onclick="runRec('r1099Who','r1099Img','r1099Note','r1099Out','1099_SCHEDULE_C')">Audit &amp; Log Tax Write-Off</button>
-      <div class="stat" id="r1099Out"><strong>Auto-Unlocked Write-Off Checklist:</strong> PPE/Tools, OSHA/Licenses, $1M COI/DWC-252, Jobsite Mileage &amp; Business Phone %. (Streetwear &amp; commuting auto-rejected).</div>
-    </div>
+    <div class="card"><h2>3. Free Cloud Photo Schedule C Auditor ($0.00)</h2><div class="grid-2"><input type="text" id="r1099Who" placeholder="Business Name" /><input type="file" id="r1099Img" accept="image/*" /></div><input type="text" id="r1099Note" placeholder="Expense (tools, PPE, COI, fuel, OSHA, LLC)" /><button class="action btn-blue" onclick="runRec('r1099Who','r1099Img','r1099Note','r1099Out','1099_SCHEDULE_C')">Upload Photo &amp; Audit Receipt</button><div class="stat" id="r1099Out">Ready...</div></div>
   </div>
-  <div id="qrView" class="hidden">
-    <div class="card" style="text-align:center;border:2px solid #eab308;max-width:460px;margin:1rem auto;">
-      <h2>Role-Locked QR Business Cards</h2>
-      <div class="grid-2" style="margin-bottom:0.6rem;"><button class="tab-btn" onclick="setQr('?view=client')">Client-Only QR</button><button class="tab-btn" onclick="setQr('?view=w2')">W-2 Worker QR</button></div>
-      <button class="tab-btn" style="width:100%;margin-bottom:0.6rem;" onclick="setQr('?view=sub')">1099 B2B Contractor QR</button>
-      <div style="background:#fff;padding:14px;border-radius:14px;display:inline-block;margin:0.4rem 0;"><img id="qrImg" width="220" height="220" alt="Scan QR" /></div>
-      <button class="action btn-gold" onclick="navigator.clipboard.writeText(curQr);alert('Copied Locked Link: '+curQr)">Copy Role-Locked Link</button>
-    </div>
   <div id="ownerView" class="hidden">
-    <div id="oLock" class="card"><h2>Owner Command Login</h2><input type="password" id="oPin" placeholder="Enter Secret Owner PIN" /><button class="action btn-gold" onclick="if(document.getElementById('oPin').value==='Moses@0416'){document.getElementById('oLock').classList.add('hidden');document.getElementById('oBox').classList.remove('hidden');loadOwner();}">Unlock Owner Command</button></div>
+    <div id="oLock" class="card" style="max-width:440px;margin:1rem auto;"><h2>Owner Command</h2><input type="password" id="oPin" placeholder="Enter Owner PIN" /><button class="action btn-gold" onclick="if(document.getElementById('oPin').value.trim()==='Moses@0416'){window._OPIN='Moses@0416';document.getElementById('oLock').classList.add('hidden');document.getElementById('oBox').classList.remove('hidden');setQr('?view=CLIENT_ACCOUNT');loadOwner();}else{alert('Wrong PIN');}">Unlock</button></div>
     <div id="oBox" class="hidden">
-      <div class="card" style="border-color:#3b82f6;"><h2>Talk to RDE™ AI Partner (Rules, Legal, Tax &amp; Strategy)</h2><input type="text" id="oChat" placeholder="Ask anything or say 'Remember: ...'" /><button class="action btn-blue" onclick="askOwnerAI()">Send to RDE™ AI</button><div class="stat" id="oReply">Executive AI Partner Ready...</div></div>
-      <div class="card" style="border-color:#10b981;"><h2>Post Open Shift to W-2 or 1099 Window</h2><select id="pTrack"><option value="OPEN_SHIFT_W2">Post to W-2 Portal Only</option><option value="OPEN_SHIFT_1099">Post to 1099 B2B Portal Only</option></select><div class="grid-2"><input type="text" id="pTitle" placeholder="Job Title & Pay" /><input type="text" id="pCity" placeholder="FL City & Shift" /></div><button class="action btn-green" onclick="saveRec(document.getElementById('pTrack').value,document.getElementById('pTitle').value,document.getElementById('pCity').value,'OPEN')">Publish Shift</button></div>
-      <div class="card" style="border-color:#eab308;"><h2>Final Eyes Queue, Signed Agreements &amp; 24/7 Email Drafts</h2><div id="qList" class="stat">Loading...</div><button class="action btn-blue" onclick="loadOwner()">Refresh Master Inbox</button></div>
+      <div class="card" style="border-color:#10b981;">
+        <h2>RDE™ QuickBooks Ledger, P&amp;L &amp; Profit Buckets</h2>
+        <div class="grid-2"><div class="stat"><div class="sub" style="margin:0;">Gross Revenue</div><div class="stat-val" id="qbRev">$0.00</div></div><div class="stat"><div class="sub" style="margin:0;">Net Profit</div><div class="stat-val" id="qbNet">$0.00</div></div></div>
+        <div class="stat" id="qbBuckets">Buckets: IRS Tax Reserve (25%): $0.00 | Solo 401(k) (20%): $0.00 | Owner Draw (55%): $0.00</div>
+        <div class="grid-2"><select id="qbType"><option value="QB_INCOME">Income (+ Client Deposit / 10% Fee)</option><option value="QB_EXPENSE">Expense (- Payout / Software / Fee)</option></select><input type="number" id="qbAmt" placeholder="Amount ($)" step="0.01" /></div>
+        <div class="grid-2"><input type="text" id="qbParty" placeholder="Client, Worker, or Vendor" /><input type="text" id="qbCat" placeholder="IRS Category (Staffing, 90/10, Payout)" /></div>
+        <div class="grid-2"><button class="action btn-green" onclick="addLedger()">Post to Ledger</button><button class="action btn-gold" onclick="exportLedgerCSV()">Export Tax CSV</button></div>
+      </div>
+      <div class="card" style="border-color:#3b82f6;">
+        <h2>15 GB Google Drive Cloud Storage Vault (Zero DB Bloat)</h2>
+        <div class="grid-2"><input type="text" id="gdTitle" placeholder="Doc / Photo / COI / Contract Name" /><input type="text" id="gdLink" placeholder="Paste Google Drive Share Link" /></div>
+        <div class="grid-2"><a class="action btn-blue" href="https://google.com" target="_blank">Open Google Drive (15 GB)</a><button class="action btn-green" onclick="saveRec('GDRIVE_VAULT',document.getElementById('gdTitle').value||'Drive File',document.getElementById('gdLink').value,'APPROVED')">Link Drive File</button></div>
+      </div>
+      <div class="card" style="border-color:#eab308;text-align:center;">
+        <h2>Private QR Card Generator (Owner Only)</h2>
+        <div class="grid-2"><button class="tab-btn" onclick="setQr('?view=CLIENT_ACCOUNT')">Client Gate QR</button><button class="tab-btn" onclick="setQr('?view=W2_ACCOUNT')">W-2 Gate QR</button></div>
+        <button class="tab-btn" style="width:100%;margin-top:0.4rem;" onclick="setQr('?view=SUB_ACCOUNT')">1099 B2B Gate QR</button>
+        <div style="background:#fff;padding:10px;border-radius:10px;display:inline-block;margin:0.6rem 0;"><img id="qrImg" width="180" height="180" alt="QR" /></div>
+        <button class="action btn-gold" onclick="navigator.clipboard.writeText(curQr);alert('Copied: '+curQr)">Copy Direct Gate Link</button>
+      </div>
+      <div class="card" style="border-color:#3b82f6;"><h2>RDE™ AI Executive Partner</h2><input type="text" id="oChat" placeholder="Ask anything or say 'Remember: ...'" /><button class="action btn-blue" onclick="askOwnerAI()">Send</button><div class="stat" id="oReply">Ready...</div></div>
+      <div class="card" style="border-color:#10b981;"><h2>Post Shift / Dispatch</h2><select id="pTrack"><option value="OPEN_SHIFT_W2">W-2 Pool</option><option value="OPEN_SHIFT_1099">1099 B2B Pool</option></select><div class="grid-2"><input type="text" id="pTitle" placeholder="Title & Pay" /><input type="text" id="pCity" placeholder="FL City & Shift" /></div><button class="action btn-green" onclick="saveRec(document.getElementById('pTrack').value,document.getElementById('pTitle').value,document.getElementById('pCity').value,'OPEN')">Publish</button></div>
+      <div class="card" style="border-color:#eab308;"><h2>Approvals, Instant Insurance, Photos, Walk-Throughs &amp; Leads</h2><div id="qList" class="stat">Loading...</div><button class="action btn-blue" onclick="loadOwner()">Refresh Inbox</button></div>
     </div>
   </div>
 </div>
 <script>
   const SB_URL = "https://dpcdycrrjbzxxxrxzljl.supabase.co", SB_KEY = "sb_publishable__jJngjUChFehJnn5AM_7eg_DvHzCD1Q", AI_KEY = "AQ.Ab8RN6LZy_LYgo-qlOCttVu-d-1wA9Q60ZTsn0QevssRZDEtTQ";
-  const POLICY = "Reign Diamond Enterprise LLC (Mayo FL #L26000622943). Client rates cover 100% of materials, tools, W-2 uniforms (S-4XL), FL WC, payroll taxes & $1M/$2M CGL/HNOA. 1099s must have LLC, EIN, dedicated business bank account & own $1M COI/WC or DWC-252 before & after payout.";
-  let curQr = location.origin + '/?view=client';
+  const BIZ_EMAIL = "reigndiamondenterprise@gmail.com", BIZ_PHONE = "(386) 287-1442";
+  const POLICY = `Reign Diamond Enterprise LLC (Mayo FL #L26000622943, ${BIZ_PHONE}, ${BIZ_EMAIL}). Client rates cover 100% of materials, tools, W-2 uniforms (S-4XL), FL WC, payroll taxes & $1M/$2M CGL/HNOA. Client non-solicitation buyout is 1,000 billable hours at that specific worker's RDE hourly rate. Never issue an estimate before an on-site walk-through and Owner approval. 1099s must have LLC, EIN, dedicated business bank account & own $1M COI/WC or DWC-252 before & after payout.`;
+  let curQr = location.origin + '/?view=CLIENT_ACCOUNT', _ledgerRows = [];
   const even = v => { const r = Math.round(v); return r % 2 === 0 ? r : r + 1; };
   const toB64 = f => new Promise(res => { if (!f) return res(""); const i = new Image(), u = URL.createObjectURL(f); i.onload = () => { const c = document.createElement('canvas'), s = Math.min(1, 900 / Math.max(i.width, i.height)); c.width = i.width * s; c.height = i.height * s; c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); URL.revokeObjectURL(u); res(c.toDataURL('image/jpeg', 0.7).split(',')[1]); }; i.src = u; });
-  function setQr(q) { curQr = location.origin + '/' + q; document.getElementById('qrImg').src = atob("aHR0cHM6Ly9hcGkucXJzZXJ2ZXIuY29tL3YxL2NyZWF0ZS1xci1jb2RlLz9zaXplPTQwMHg0MDAmZGF0YT0=") + encodeURIComponent(curQr); }
-  function sw(m) { ['clientView','w2View','subView','qrView','ownerView'].forEach(i => document.getElementById(i).classList.add('hidden')); ['btnClient','btnW2','btnSub','btnQr','btnOwner'].forEach(i => document.getElementById(i).classList.remove('active')); document.getElementById(m+'View').classList.remove('hidden'); document.getElementById('btn'+m[0].toUpperCase()+m.slice(1)).classList.add('active'); if(m==='w2') loadJobs('OPEN_SHIFT_W2','w2JobsList','w2Name','w2Phone'); if(m==='sub') loadJobs('OPEN_SHIFT_1099','subJobsList','s1099Name','s1099Phone'); if(m==='qr') setQr('?view=client'); }
+  function setQr(q) { curQr = location.origin + '/' + q; document.getElementById('qrImg').src = 'https://qrserver.com' + encodeURIComponent(curQr); }
+  function openOwnerGate() { ['rdeDoor','clientView','w2View','subView'].forEach(i => document.getElementById(i).classList.add('hidden')); document.getElementById('ownerView').classList.remove('hidden'); }
+  function enterPool(role) { ['rdeDoor','clientView','w2View','subView','ownerView'].forEach(i => document.getElementById(i).classList.add('hidden')); if(role==='CLIENT_ACCOUNT'){document.getElementById('clientView').classList.remove('hidden');calcStaff();loadClientRates();} if(role==='W2_ACCOUNT'){document.getElementById('w2View').classList.remove('hidden');loadJobs('OPEN_SHIFT_W2','w2JobsList','w2Name','w2Phone');} if(role==='SUB_ACCOUNT'){document.getElementById('subView').classList.remove('hidden');loadJobs('OPEN_SHIFT_1099','subJobsList','s1099Name','s1099Phone');} }
+  async function saveRec(type, title, details, status='PENDING_FINAL_EYES') { if(SB_URL.startsWith('http')) await fetch(SB_URL+'/rest/v1/rde_records',{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({record_type:type,title:title,details:details,status:status})}); alert('Saved & Verified!'); }
+  async function requestGate() { const r=document.getElementById('gateRole').value,n=document.getElementById('regName').value.trim(),ph=document.getElementById('regPhone').value.trim(),pin=document.getElementById('regPin').value.trim(); if(!n||!ph||pin.length<4) return alert('Enter Name, Phone/Email & 4+ digit PIN.'); await saveRec(r,n,`${ph}|PIN:${pin}`,'PENDING_FINAL_EYES'); }
+  async function unlockGate() { const r=document.getElementById('gateRole').value,ph=document.getElementById('gatePhone').value.trim(),pin=document.getElementById('gatePin').value.trim(); const res=await fetch(`${SB_URL}/rest/v1/rpc/rde_verify_gate`,{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_role:r,p_phone:ph,p_pin:pin})}); if((await res.json())===true) enterPool(r); else alert('Access locked — verify credentials or await approval.'); }
   function calcStaff() { const s = document.getElementById('sSec'), b = +s.value, fl = +(s.options[s.selectedIndex].dataset.fl||52), n = Math.max(1,+document.getElementById('sSeats').value||1), d = (b<=70||b>=112)?(n>=10?12:(n>=5?6:0)):(n>=10?20:(n>=5?10:0)), trk = document.getElementById('sTrk'), h = +(trk.options[trk.selectedIndex].dataset.h||40), r = even(Math.max(b-d,fl)*+document.getElementById('sSpd').value*+trk.value); document.getElementById('sOut').innerText = `$${r.toFixed(2)}/hr • $${(r*h*n).toLocaleString('en-US',{minimumFractionDigits:2})}`; }
-  async function saveRec(type, title, details, status='PENDING_FINAL_EYES') { if(SB_URL.startsWith('http')) await fetch(SB_URL+'/rest/v1/rde_records',{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({record_type:type,title:title,details:details,status:status})}); alert('Signed & Sent to Owner Command!'); }
-  async function loadClientRates() { if(!SB_URL.startsWith('http')) return; const r = await fetch(SB_URL+'/rest/v1/rde_rates_and_services?order=category.desc,client_bill.desc',{headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}}); const d = await r.json(); document.getElementById('clientRatesBox').innerHTML = d.map(x=>`<div class="rate-row"><div><strong style="color:#f8fafc;">${x.name}</strong><div class="sub" style="margin:0;">${x.osha_or_cert}</div></div><div style="color:#10b981;font-weight:900;white-space:nowrap;">${x.client_bill}</div></div>`).join(''); }
-  async function loadJobs(rt, boxId, nId, pId) { if(!SB_URL.startsWith('http')) return; const r = await fetch(SB_URL+`/rest/v1/rde_records?record_type=eq.${rt}&status=eq.OPEN&order=id.desc`,{headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}}); const d = await r.json(); document.getElementById(boxId).innerHTML = d.length ? d.map(j=>`<div class="stat"><strong>${j.title}</strong> — ${j.details}<div class="grid-2"><button class="action btn-green" onclick="saveRec('SHIFT_ACCEPT','${j.title}',document.getElementById('${nId}').value+' ('+document.getElementById('${pId}').value+')')">Accept</button><button class="action btn-red" onclick="saveRec('SHIFT_PASS','${j.title}',document.getElementById('${nId}').value)">Pass</button></div></div>`).join('') : '<div class="stat">No open shifts posted in this track yet.</div>'; }
-  async function loadOwner() { if(!SB_URL.startsWith('http')) return; const r = await fetch(SB_URL+'/rest/v1/rde_records?order=id.desc&limit=20',{headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}}); const d = await r.json(); document.getElementById('qList').innerHTML = d.map(x=>`<div style="padding:6px 0;border-bottom:1px solid #1e293b;"><strong>[${x.record_type}] ${x.title}:</strong> ${x.details} (${x.status})${x.record_type==='EMAIL_DRAFT_REVIEW'?` <a href="mailto:?subject=${encodeURIComponent(x.title)}&body=${encodeURIComponent(x.details)}" style="color:#eab308;font-weight:800;">[Open Email to Send]</a>`:''}</div>`).join(''); }
-  async function gemini(prompt, b64="") { const parts = [{text:prompt}].concat(b64?[{inline_data:{mime_type:"image/jpeg",data:b64}}]:[]); const ep = atob("aHR0cHM6Ly9nZW5lcmFsaXplbGFuZ3VhZ2UuZ29vZ2xlYXBpcy5jb20vdjFiZXRhL21vZGVscy9nZW1pbmktMi41LWZsYXNoOmdlbWVyYXRlQ29udGVudD9rZXk9").replace("gemerate","generate") + AI_KEY; const r = await fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:parts}]})}); return (await r.json()).candidates[0].content.parts[0].text; }
-  async function runEst() { document.getElementById('eOut').innerText = 'Building 6 bids...'; const out = await gemini(POLICY+" Build a 6-Bid Package (3 Customer-Spec + 3 Alternative) broken down by Materials + Tools + Labor, $250 credit, and 90/10 prime split for "+document.getElementById('eCity').value+": "+document.getElementById('eScope').value, await toB64(document.getElementById('eImg').files[0])); document.getElementById('eOut').innerText = out; saveRec('6BID_ESTIMATE', document.getElementById('eCity').value||'FL Job', out.slice(0,220)); }
-  async function runRec(wId,iId,nId,oId,trk) { document.getElementById(oId).innerText = 'Auditing receipt...'; const out = await gemini("Audit this receipt photo/note under IRS rules ("+trk+"): "+document.getElementById(nId).value, await toB64(document.getElementById(iId).files[0])); document.getElementById(oId).innerText = out; saveRec('TAX_WRITEOFF', document.getElementById(wId).value||trk, out.slice(0,220)); }
+  function gpsPunch(tag, nameId) { const who = document.getElementById(nameId).value.trim() || 'Crew Member'; if(!navigator.geolocation) return alert('Enable GPS.'); navigator.geolocation.getCurrentPosition(async p => { const lat=p.coords.latitude.toFixed(5), lng=p.coords.longitude.toFixed(5); await saveRec(tag, who, `GPS: ${lat}, ${lng} | Map: https://google.com{lat},${lng}`, 'APPROVED'); }, () => alert('Enable Location Permission.'), { enableHighAccuracy:true, timeout:10000 }); }
+  async function submitW2Agr() { if(!document.getElementById('w2AgrChk').checked) return alert('Check W-2 Agreement box.'); const n=document.getElementById('a2Name').value||'W2 Worker', info=`Phone:${document.getElementById('a2Phone').value} | City:${document.getElementById('a2City').value} | Pos:${document.getElementById('w2Pos').value} | Shirt:${document.getElementById('a2Shirt').value} | Bank:${document.getElementById('a2Bank').value} (Last4:${document.getElementById('a2Acct').value})`; await saveRec('SIGNED_W2_B2B',n,info); const b=document.getElementById('w2MailBtn'); b.href=`mailto:${BIZ_EMAIL}?subject=${encodeURIComponent('Signed W-2 Master Agreement - '+n)}&body=${encodeURIComponent('REIGN DIAMOND ENTERPRISE LLC (FL #L26000622943 • '+BIZ_PHONE+') W-2 MASTER AGREEMENT\nWorker: '+n+'\n'+info)}`; b.classList.remove('hidden'); }
+  async function submitSubAgr() { if(!document.getElementById('subAgrChk').checked) return alert('Check 1099 B2B Agreement box.'); const n=document.getElementById('a1099Biz').value||'1099 Business', info=`FEIN/Lic:${document.getElementById('a1099Ein').value} | Phone:${document.getElementById('a1099Phone').value} | City:${document.getElementById('a1099City').value} | Pos:${document.getElementById('subPos').value} | BizBank:${document.getElementById('a1099Bank').value} (Last4:${document.getElementById('a1099Acct').value})`; await saveRec('SIGNED_1099_B2B',n,info); const b=document.getElementById('subMailBtn'); b.href=`mailto:${BIZ_EMAIL}?subject=${encodeURIComponent('Signed 1099 B2B Master Agreement - '+n)}&body=${encodeURIComponent('REIGN DIAMOND ENTERPRISE LLC (FL #L26000622943 • '+BIZ_PHONE+') 1099 B2B MASTER AGREEMENT\nBusiness: '+n+'\n'+info)}`; b.classList.remove('hidden'); }
+  function calcLedger(rows) { _ledgerRows = rows.filter(x => x.record_type==='QB_INCOME'||x.record_type==='QB_EXPENSE'); let rev=0, exp=0; _ledgerRows.forEach(x=>{ const m=x.details.match(/\$([0-9.]+)/); const v=m?parseFloat(m[1]):0; if(x.record_type==='QB_INCOME') rev+=v; else exp+=v; }); const net=Math.max(0,rev-exp); document.getElementById('qbRev').innerText='$'+rev.toLocaleString('en-US',{minimumFractionDigits:2}); document.getElementById('qbNet').innerText='$'+(rev-exp).toLocaleString('en-US',{minimumFractionDigits:2}); document.getElementById('qbBuckets').innerText=`Buckets: IRS Tax Reserve (25%): $${(net*0.25).toFixed(2)} | Solo 401(k) (20%): $${(net*0.20).toFixed(2)} | Owner Draw (55%): $${(net*0.55).toFixed(2)}`; }
+  async function addLedger() { const t=document.getElementById('qbType').value, amt=parseFloat(document.getElementById('qbAmt').value||0).toFixed(2); if(amt<=0) return alert('Enter valid amount.'); await saveRec(t, document.getElementById('qbParty').value||'RDE Entry', `$${amt} | Cat: ${document.getElementById('qbCat').value||'Operations'}`, 'APPROVED'); loadOwner(); }
+  function exportLedgerCSV() { const csv=['Date,Type,Party,Details'].concat(_ledgerRows.map(r=>`"${r.created_at}","${r.record_type}","${r.title}","${r.details}"`)).join('\n'); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='RDE_QuickBooks_Ledger_2026.csv'; a.click(); }
+  async function uploadPhoto(file, tag) { if(!file) return ''; const path=`${tag}_${Date.now()}.jpg`, r=await fetch(`${SB_URL}/storage/v1/object/rde-vault/${path}`,{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':file.type||'image/jpeg'},body:file}); return r.ok?`${SB_URL}/storage/v1/object/public/rde-vault/${path}`:''; }
+  async function loadClientRates() { const r = await fetch(SB_URL+'/rest/v1/rde_rates_and_services?order=category.desc,client_bill.desc',{headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}}); const d = await r.json(); document.getElementById('clientRatesBox').innerHTML = Array.isArray(d) ? d.map(x=>`<div class="rate-row"><div><strong style="color:#f8fafc;">${x.name}</strong><div class="sub" style="margin:0;">${x.osha_or_cert}</div></div><div style="color:#10b981;font-weight:900;white-space:nowrap;">${x.client_bill}</div></div>`).join('') : ''; }
+  async function loadJobs(rt, boxId, nId, pId) { const r = await fetch(SB_URL+`/rest/v1/rde_records?record_type=eq.${rt}&status=eq.OPEN&order=id.desc`,{headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}}); const d = await r.json(); document.getElementById(boxId).innerHTML = d.length ? d.map(j=>`<div class="stat"><strong>${j.title}</strong> — ${j.details}<div class="grid-2"><button class="action btn-green" onclick="saveRec('SHIFT_ACCEPT','${j.title}',document.getElementById('${nId}').value+' ('+document.getElementById('${pId}').value+')')">Accept</button><button class="action btn-red" onclick="saveRec('SHIFT_PASS','${j.title}',document.getElementById('${nId}').value)">Pass</button></div></div>`).join('') : '<div class="stat">No open assignments currently listed.</div>'; }
+  async function approveRec(id) { await fetch(SB_URL+'/rest/v1/rpc/rde_owner_approve',{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_pin:window._OPIN,p_id:id})}); loadOwner(); }
+  async function loadOwner() { const r = await fetch(SB_URL+'/rest/v1/rpc/rde_owner_feed',{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_pin:window._OPIN})}); const d = await r.json(); calcLedger(d); document.getElementById('qList').innerHTML = d.map(x=>{ const m=x.details.match(/(https?:\/\/[^\s)]+)/); return `<div style="padding:6px 0;border-bottom:1px solid #1e293b;"><strong>[${x.record_type}] ${x.title}:</strong> ${x.details} (${x.status})${m?` <a href="${m[1]}" target="_blank" style="color:#38bdf8;font-weight:800;">[View Photo]</a>`:''}${x.record_type==='INSTANT_INSURANCE_BIND'?` <a href="https://thimble.com" target="_blank" style="color:#eab308;font-weight:800;">[Bind Thimble CGL]</a> <a href="https://nextinsurance.com" target="_blank" style="color:#38bdf8;font-weight:800;">[Bind Next COI]</a> <a href="https://biberk.com" target="_blank" style="color:#10b981;font-weight:800;">[Bind biBERK FL WC]</a>`:''}${x.status==='PENDING_FINAL_EYES'?` <a href="#" onclick="approveRec(${x.id});return false;" style="color:#10b981;font-weight:800;">[Approve]</a>`:''}${x.record_type==='EMAIL_DRAFT_REVIEW'?` <a href="mailto:?subject=${encodeURIComponent(x.title)}&body=${encodeURIComponent(x.details)}" style="color:#eab308;font-weight:800;">[Open Email]</a>`:''}</div>`; }).join(''); }
+  async function gemini(prompt, b64="") { const parts = [{text:prompt}].concat(b64?[{inline_data:{mime_type:"image/jpeg",data:b64}}]:[]); const r = await fetch('https://googleapis.com' + AI_KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:parts}]})}); const j = await r.json(); return j.candidates ? j.candidates[0].content.parts[0].text : JSON.stringify(j); }
+  async function runEst() { document.getElementById('eOut').innerText = 'Uploading site photos & booking $250 walk-through...'; const f=document.getElementById('eImg').files[0], url=await uploadPhoto(f,'WALKTHROUGH'), out=await gemini(POLICY+" INTERNAL OWNER WALK-THROUGH PREP ONLY (DO NOT SHOW CLIENT): Build preliminary 6-Bid Package (3 Customer-Spec + 3 Alternative) broken down by Materials + Tools + Labor, $250 walk-through credit, and 90/10 prime split for "+document.getElementById('eCity').value+": "+document.getElementById('eScope').value, await toB64(f)); await saveRec('WALKTHROUGH_6BID_DRAFT', document.getElementById('eCity').value||'FL Walk-Through', (url?`Photo: ${url} | `:'')+out.slice(0,320), 'PENDING_FINAL_EYES'); document.getElementById('eOut').innerText = 'Walk-Through Request & Site Photos Received! Reign Diamond Enterprise LLC will complete your on-site walk-through before releasing your approved 6-Bid Package ($250.00 fee credits 100% toward your project).'; }
+  async function runRec(wId,iId,nId,oId,trk) { document.getElementById(oId).innerText = 'Uploading & auditing receipt...'; const f=document.getElementById(iId).files[0], url=await uploadPhoto(f,trk), out=await gemini("Audit this receipt photo/note under IRS rules ("+trk+"): "+document.getElementById(nId).value, await toB64(f)); document.getElementById(oId).innerText = out + (url?`\n\nCloud Photo Saved: ${url}`:''); saveRec('TAX_WRITEOFF', document.getElementById(wId).value||trk, (url?`Photo: ${url} | `:'')+out.slice(0,200)); }
   async function askOwnerAI() { document.getElementById('oReply').innerText = 'Thinking...'; const q = document.getElementById('oChat').value; document.getElementById('oReply').innerText = await gemini(POLICY+" Owner asks: "+q); if(q.toLowerCase().includes('remember')) saveRec('OWNER_RULE','Rule Update',q,'APPROVED'); }
-  function voiceAI() { const SR = window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR) return alert('Use Chrome/Safari'); const l=document.getElementById('vLang').value, r=new SR(); r.lang=l; document.getElementById('vBox').innerText='Listening...'; r.onresult=async e=>{ const t=e.results[0][0].transcript; const rep = await gemini(POLICY+" Short 2-sentence spoken receptionist reply in "+l+" to: "+t); document.getElementById('vBox').innerText=rep; saveRec('VOICE_CALL',l,t+' -> '+rep); if('speechSynthesis'in window){const u=new SpeechSynthesisUtterance(rep);u.lang=l;speechSynthesis.speak(u);} }; r.start(); }
-  (function(){ const v = new URLSearchParams(location.search).get('view'); if(['client','w2','sub'].includes(v)){ document.getElementById('navTabs').classList.add('hidden'); sw(v); } calcStaff(); loadClientRates(); })();
+  (function(){ const v = new URLSearchParams(location.search).get('view'); if(['CLIENT_ACCOUNT','W2_ACCOUNT','SUB_ACCOUNT'].includes(v)) document.getElementById('gateRole').value = v; })();
 </script>
 </body>
 </html>
-
