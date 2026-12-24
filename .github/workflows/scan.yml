@@ -1,4 +1,4 @@
- name: RDE 24-7 Live Web & AI Radar
+name: RDE 24-7 Live Web & AI Radar
 on:
   schedule: [{cron: '*/30 * * * *'}]
   workflow_dispatch:
