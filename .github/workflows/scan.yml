@@ -35,4 +35,31 @@ jobs:
                       urllib.request.urlopen(urllib.request.Request(f"{SB_URL}/rest/v1/rde_records", data=json.dumps({"record_type": "EMAIL_DRAFT_REVIEW", "title": title, "details": draft, "status": "PENDING_FINAL_EYES"}).encode(), headers=hdrs, method="POST"))
               except Exception: pass
           PY
-          
+          name: RDE 24-7 Live Web & AI Radar
+on:
+  schedule: [{cron: '*/30 * * * *'}]
+  workflow_dispatch:
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    env: {SB_URL: "${{ secrets.SB_URL }}", SB_KEY: "${{ secrets.SB_KEY }}", AI_KEY: "${{ secrets.AI_KEY }}"}
+    steps:
+      - run: |
+          python3 -c '
+          import os, json, urllib.request, urllib.parse, xml.etree.ElementTree as ET
+          SB_URL, SB_KEY, AI_KEY = os.environ["SB_URL"].strip(), os.environ["SB_KEY"].strip(), os.environ.get("AI_KEY","").strip()
+          RSS = "https://google.com"
+          FEEDS = [("FL_CONCRETE_90_10", RSS+"Florida+concrete+roofing+commercial+construction+bid"), ("FL_STAFFING_6HR", RSS+"North+Florida+warehouse+logistics+hiring"), ("FL_SCHOOL_WORK", RSS+"Florida+school+district+facilities+maintenance+RFP"), ("FL_SCHOOL_WORKERS", RSS+"Florida+public+schools+career+technical+job+fair"), ("FL_AUTO_HOTSHOT", RSS+"Florida+auto+dealer+auction+fleet+transport")]
+          hdrs = {"apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Content-Type": "application/json"}
+          for tag, url in FEEDS:
+              try:
+                  for item in ET.fromstring(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=10).read()).findall(".//item")[:2]:
+                      t, l = item.findtext("title", "")[:120], item.findtext("link", "")
+                      if json.loads(urllib.request.urlopen(urllib.request.Request(f"{SB_URL}/rest/v1/rde_records?title=eq.{urllib.parse.quote(t)}", headers=hdrs)).read()): continue
+                      body = f"Hello, regarding {t} ({l}) — Reign Diamond Enterprise LLC (Mayo, FL #L26000622943 • (386) 287-1442 • reigndiamondenterprise@gmail.com) provides 6-hr FL staffing, $250 walk-through 6-bid estimating & 90/10 prime/transport."
+                      if AI_KEY:
+                          res = json.loads(urllib.request.urlopen(urllib.request.Request("https://googleapis.com"+AI_KEY, data=json.dumps({"contents":[{"parts":[{"text":f"Write a 3-sentence B2B outreach email for Reign Diamond Enterprise LLC (Mayo FL #L26000622943, (386) 287-1442, reigndiamondenterprise@gmail.com) pitching {tag} for: {t} ({l})"}]}]}).encode(), headers={"Content-Type":"application/json"}), timeout=12).read())
+                          body = res["candidates"][0]["content"]["parts"][0]["text"]
+                      urllib.request.urlopen(urllib.request.Request(f"{SB_URL}/rest/v1/rde_records", data=json.dumps({"record_type": "EMAIL_DRAFT_REVIEW", "title": t, "details": body, "status": "PENDING_FINAL_EYES"}).encode(), headers=hdrs, method="POST"))
+              except Exception: pass
+          '
